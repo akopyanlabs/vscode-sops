@@ -1,0 +1,124 @@
+{
+  "name": "vscode-sops",
+  "displayName": "SOPS — Encrypt / Decrypt",
+  "description": "Transparent editing of SOPS-encrypted files: opens them decrypted, encrypts back on save. Wraps the sops CLI.",
+  "version": "0.3.0",
+  "publisher": "armen",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/armen/vscode-sops.git"
+  },
+  "homepage": "https://github.com/armen/vscode-sops#readme",
+  "bugs": {
+    "url": "https://github.com/armen/vscode-sops/issues"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "sops",
+    "secrets",
+    "encryption",
+    "decryption",
+    "yaml"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "vscode-sops.openDecrypted",
+        "title": "SOPS: Open Decrypted File",
+        "category": "SOPS"
+      },
+      {
+        "command": "vscode-sops.encryptInPlace",
+        "title": "SOPS: Encrypt File",
+        "category": "SOPS"
+      },
+      {
+        "command": "vscode-sops.decryptInPlace",
+        "title": "SOPS: Decrypt File",
+        "category": "SOPS"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "vscode-sops.encryptInPlace",
+          "when": "resourceScheme == file",
+          "group": "9_sops@1"
+        },
+        {
+          "command": "vscode-sops.decryptInPlace",
+          "when": "resourceScheme == file",
+          "group": "9_sops@2"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "vscode-sops.encryptInPlace",
+          "group": "9_sops@1"
+        },
+        {
+          "command": "vscode-sops.decryptInPlace",
+          "group": "9_sops@2"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "SOPS",
+      "properties": {
+        "vscode-sops.executablePath": {
+          "type": "string",
+          "default": "sops",
+          "description": "Path to the sops executable (if it is not on PATH)."
+        },
+        "vscode-sops.additionalArgs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "Additional arguments passed to every sops invocation, e.g. [\"--config\", \"/path/.sops.yaml\"].",
+          "scope": "resource"
+        },
+        "vscode-sops.env": {
+          "type": "object",
+          "default": {},
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Extra environment variables for sops invocations, e.g. {\"SOPS_AGE_KEY_FILE\": \"${workspaceFolder}/keys.txt\"}. Supports ${workspaceFolder}, a leading ~, and bare relative paths for *…_FILE / …_PATH variables* (resolved against the file's workspace root). Useful because VS Code started from the Dock does not inherit shell profile exports.",
+          "scope": "resource"
+        },
+        "vscode-sops.enableAutoDecryptOnOpen": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically open SOPS-encrypted files in a decrypted editor. Saving that editor encrypts the file back."
+        },
+        "vscode-sops.showStatusBarItem": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show a SOPS status bar item for encrypted/decrypted files."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -w -p ./",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^18.19.0",
+    "@types/vscode": "^1.80.0",
+    "typescript": "^5.4.5"
+  }
+}

@@ -1,0 +1,9 @@
+.vscode/**
+src/**
+node_modules/**
+out/**/*.map
+.gitignore
+**/*.ts
+tsconfig.json
+package.sh
+Dockerfile*
