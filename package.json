@@ -1,9 +1,9 @@
 {
-  "name": "vscode-sops",
+  "name": "sops-encrypt-decrypt",
   "displayName": "SOPS — Encrypt / Decrypt",
   "description": "Transparent editing of SOPS-encrypted files: opens them decrypted, encrypts back on save. Wraps the sops CLI.",
   "icon": "images/icon.png",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "publisher": "akopyanlabs",
   "license": "MIT",
   "repository": {
