@@ -11,6 +11,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     container: node:20-bookworm-slim
+    permissions:
+      contents: write # needed to create the GitHub Release on tag builds
     steps:
       - uses: actions/checkout@v4
 
