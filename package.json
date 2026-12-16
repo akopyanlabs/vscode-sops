@@ -3,16 +3,16 @@
   "displayName": "SOPS — Encrypt / Decrypt",
   "description": "Transparent editing of SOPS-encrypted files: opens them decrypted, encrypts back on save. Wraps the sops CLI.",
   "icon": "images/icon.png",
-  "version": "0.7.0",
-  "publisher": "armen",
+  "version": "0.8.0",
+  "publisher": "akopyanlabs",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/armen/vscode-sops.git"
+    "url": "https://github.com/akopyanlabs/vscode-sops.git"
   },
-  "homepage": "https://github.com/armen/vscode-sops#readme",
+  "homepage": "https://github.com/akopyanlabs/vscode-sops#readme",
   "bugs": {
-    "url": "https://github.com/armen/vscode-sops/issues"
+    "url": "https://github.com/akopyanlabs/vscode-sops/issues"
   },
   "engines": {
     "vscode": "^1.80.0"

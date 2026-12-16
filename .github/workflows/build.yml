@@ -43,3 +43,30 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           files: "*.vsix"
+
+      # Auto-updates for VS Code users: requires the VSCE_PAT secret
+      # (Personal Access Token with Marketplace > Manage scope for the
+      # "akopyanlabs" publisher). Skipped if the secret is not set.
+      - name: Publish to VS Code Marketplace
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          VSCE_PAT: ${{ secrets.VSCE_PAT }}
+        run: |
+          if [ -z "$VSCE_PAT" ]; then
+            echo "VSCE_PAT secret is not set — skipping Marketplace publish"
+            exit 0
+          fi
+          npx --yes @vscode/vsce publish --pat "$VSCE_PAT"
+
+      # Auto-updates for VSCodium / Cursor / Windsurf users: requires the
+      # OVSX_PAT secret (publisher PAT from open-vsx.org). Skipped if unset.
+      - name: Publish to Open VSX
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          OVSX_PAT: ${{ secrets.OVSX_PAT }}
+        run: |
+          if [ -z "$OVSX_PAT" ]; then
+            echo "OVSX_PAT secret is not set — skipping Open VSX publish"
+            exit 0
+          fi
+          npx --yes ovsx publish ./*.vsix --pat "$OVSX_PAT"

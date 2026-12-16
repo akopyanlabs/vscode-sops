@@ -1,6 +1,6 @@
 # vscode-sops
 
-[![build](https://github.com/armen/vscode-sops/actions/workflows/build.yml/badge.svg)](https://github.com/armen/vscode-sops/actions/workflows/build.yml)
+[![build](https://github.com/akopyanlabs/vscode-sops/actions/workflows/build.yml/badge.svg)](https://github.com/akopyanlabs/vscode-sops/actions/workflows/build.yml)
 
 VS Code extension for transparently editing [SOPS (Secrets OPerationS)](https://github.com/getsops/sops)-encrypted files: they open **decrypted**, and saving encrypts them back.
 
@@ -42,7 +42,7 @@ Docker is only needed to build the extension package (`./package.sh`); no Node.j
 From a VSIX build:
 
 ```bash
-code --install-extension vscode-sops-0.3.0.vsix
+code --install-extension vscode-sops-<version>.vsix
 ```
 
 Or in VS Code: `Extensions` → `⋯` → **Install from VSIX...**
@@ -123,6 +123,29 @@ Notes:
 - **Reading via `sops://`**: the extension registers a `FileSystemProvider` with the `sops` scheme. Reads run `sops --decrypt <file>` (in the file's directory, so `.sops.yaml` rules apply).
 - **Saving**: the plaintext is written to a temporary sibling file, `sops --encrypt` encrypts it to stdout, the temp file is removed, and the result replaces the encrypted file on disk. Plaintext never replaces the target directly.
 - **Encrypted detection**: the `ENC[AES256_GCM` marker is searched in the tail of the file (it is present in the metadata of every sops file).
+
+## Publishing & updates
+
+How extension updates reach users depends on where it is installed from:
+
+| Install source | Auto-updates | Notes |
+|---|---|---|
+| **VS Code Marketplace** | ✅ yes | VS Code checks the marketplace and updates automatically |
+| **Open VSX** | ✅ yes | Same for VSCodium / Cursor / Windsurf (they default to Open VSX) |
+| **GitHub Releases (VSIX)** | ❌ no | VS Code does not watch GitHub Releases; update = install the newer VSIX manually |
+
+GitHub Releases alone are therefore a manual distribution channel (the CI attaches a VSIX to every `v*` release). To get automatic updates, the extension must be published to a marketplace — the CI does this on tag push when the corresponding secret is configured:
+
+1. **VS Code Marketplace**: create the `akopyanlabs` publisher at [marketplace.visualstudio.com/manage](https://marketplace.visualstudio.com/manage), then create a Personal Access Token (Azure DevOps → User settings → Personal access tokens → Organization *"All accessible organizations"*, scope **Marketplace → Manage**) and add it as the repo secret `VSCE_PAT`.
+2. **Open VSX** (optional): create the `akopyanlabs` publisher at [open-vsx.org](https://open-vsx.org), create a PAT in its settings, add it as the repo secret `OVSX_PAT`.
+
+Then every tag publish ships to users of the corresponding marketplace:
+
+```bash
+git tag v0.8.0 && git push origin v0.8.0
+# CI: verifies tag == package.json version → builds VSIX → GitHub Release
+#     → vsce publish (if VSCE_PAT set) → ovsx publish (if OVSX_PAT set)
+```
 
 ## Development
 
