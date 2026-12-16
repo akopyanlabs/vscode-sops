@@ -134,17 +134,20 @@ How extension updates reach users depends on where it is installed from:
 | **Open VSX** | ✅ yes | Same for VSCodium / Cursor / Windsurf (they default to Open VSX) |
 | **GitHub Releases (VSIX)** | ❌ no | VS Code does not watch GitHub Releases; update = install the newer VSIX manually |
 
-GitHub Releases alone are therefore a manual distribution channel (the CI attaches a VSIX to every `v*` release). To get automatic updates, the extension must be published to a marketplace — the CI does this on tag push when the corresponding secret is configured:
+GitHub Releases alone are therefore a manual distribution channel (the CI attaches a VSIX to every `v*` release). To get automatic updates, the extension must be published to a marketplace:
 
-1. **VS Code Marketplace**: create the `akopyanlabs` publisher at [marketplace.visualstudio.com/manage](https://marketplace.visualstudio.com/manage), then create a Personal Access Token (Azure DevOps → User settings → Personal access tokens → Organization *"All accessible organizations"*, scope **Marketplace → Manage**) and add it as the repo secret `VSCE_PAT`.
-2. **Open VSX** (optional): create the `akopyanlabs` publisher at [open-vsx.org](https://open-vsx.org), create a PAT in its settings, add it as the repo secret `OVSX_PAT`.
+1. **VS Code Marketplace** — published by the [publish workflow](.github/workflows/publish.yml) using **OIDC / Trusted Publishing** (no Personal Access Token stored anywhere). One-time setup on the publisher page at [marketplace.visualstudio.com/manage](https://marketplace.visualstudio.com/manage):
+   - Open the `akopyanlabs` publisher → **Trusted Publishing** → **Create**
+   - Repository owner: `akopyanlabs`, repository: `vscode-sops`, workflow filename: `publish.yml`, environment: *(empty)*
+   - Requires `@vscode/vsce` ≥ 4.0 (Node 22+, already pinned in the workflow). The OIDC token is exchanged for a short-lived credential that expires after 15 minutes.
+2. **Open VSX** (optional, PAT-based): create the `akopyanlabs` publisher at [open-vsx.org](https://open-vsx.org), create a PAT in its settings, add it as the repo secret `OVSX_PAT`. Without the secret the step is skipped.
 
-Then every tag publish ships to users of the corresponding marketplace:
+Then every tag ships to users of the corresponding marketplace:
 
 ```bash
 git tag v0.8.0 && git push origin v0.8.0
-# CI: verifies tag == package.json version → builds VSIX → GitHub Release
-#     → vsce publish (if VSCE_PAT set) → ovsx publish (if OVSX_PAT set)
+# build workflow:  verifies tag == package.json version → VSIX → GitHub Release (+ ovsx if OVSX_PAT set)
+# publish workflow: vsce publish --oidc → VS Code Marketplace
 ```
 
 ## Development

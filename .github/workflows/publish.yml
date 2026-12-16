@@ -1,0 +1,38 @@
+name: publish
+
+on:
+  push:
+    tags: ["v*"]
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Verify tag matches package.json version
+        run: |
+          PKG_VER="v$(node -p "require('./package.json').version")"
+          echo "package.json version: $PKG_VER, ref: ${GITHUB_REF_NAME}"
+          [ "$PKG_VER" = "${GITHUB_REF_NAME}" ] || {
+            echo "ERROR: tag ${GITHUB_REF_NAME} does not match $PKG_VER" >&2
+            exit 1
+          }
+
+      - name: Install dependencies & compile
+        run: |
+          npm ci --no-fund --no-audit
+          npm run compile
+
+      # vsce >= 4.0 + Node 22: exchanges the GitHub Actions OIDC token for a
+      # short-lived (15 min) Marketplace credential. Requires a Trusted
+      # Publishing policy for this repo + workflow file on the publisher page.
+      - name: Publish to VS Code Marketplace (OIDC)
+        run: npx --yes @vscode/vsce publish --oidc
