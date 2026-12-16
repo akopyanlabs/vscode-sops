@@ -2,7 +2,7 @@
   "name": "vscode-sops",
   "displayName": "SOPS — Encrypt / Decrypt",
   "description": "Transparent editing of SOPS-encrypted files: opens them decrypted, encrypts back on save. Wraps the sops CLI.",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "publisher": "armen",
   "license": "MIT",
   "repository": {
@@ -107,7 +107,7 @@
         },
         "vscode-sops.enableAutoDecryptOnOpen": {
           "type": "boolean",
-          "default": true,
+          "default": false,
           "description": "Automatically open SOPS-encrypted files in a decrypted editor. Saving that editor encrypts the file back."
         },
         "vscode-sops.showStatusBarItem": {

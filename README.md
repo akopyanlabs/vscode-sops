@@ -49,7 +49,7 @@ Or in VS Code: `Extensions` → `⋯` → **Install from VSIX...**
 
 ## Usage
 
-1. Open an encrypted file (e.g. `secrets.enc.yaml`) — it opens decrypted automatically (see `enableAutoDecryptOnOpen`); otherwise run **SOPS: Open Decrypted File** from the Command Palette or click 🔒 in the status bar.
+1. Open an encrypted file (e.g. `secrets.enc.yaml`) and run **SOPS: Open Decrypted File** from the Command Palette, or click 🔒 in the status bar. To open encrypted files decrypted automatically, enable `enableAutoDecryptOnOpen`.
 2. Edit the values.
 3. `Ctrl+S` / `⌘S` — the file on disk is encrypted again; the editor stays decrypted.
 
@@ -69,7 +69,7 @@ Or in VS Code: `Extensions` → `⋯` → **Install from VSIX...**
 | `vscode-sops.additionalArgs` | `[]` | Extra arguments for every sops invocation, e.g. `["--config", "/path/.sops.yaml"]` |
 | `vscode-sops.env` | `{}` | Environment variables for sops invocations. Supports `${workspaceFolder}`, a leading `~`, and bare relative paths for `…_FILE` / `…_PATH` variables (resolved against the file's workspace root) |
 | `vscode-sops.enableContextMenu` | `true` | Show `SOPS: Encrypt File` / `SOPS: Decrypt File` in the editor and explorer context menus. Turn off to call them from the Command Palette only |
-| `vscode-sops.enableAutoDecryptOnOpen` | `true` | Automatically open encrypted files in a decrypted editor |
+| `vscode-sops.enableAutoDecryptOnOpen` | `false` | Automatically open encrypted files in a decrypted editor (off by default — use `SOPS: Open Decrypted File` or click the 🔒 status bar item) |
 | `vscode-sops.showStatusBarItem` | `true` | Show the status bar indicator |
 
 ## Keys & environment
