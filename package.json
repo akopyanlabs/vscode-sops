@@ -2,7 +2,7 @@
   "name": "vscode-sops",
   "displayName": "SOPS — Encrypt / Decrypt",
   "description": "Transparent editing of SOPS-encrypted files: opens them decrypted, encrypts back on save. Wraps the sops CLI.",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "publisher": "armen",
   "license": "MIT",
   "repository": {
@@ -52,22 +52,24 @@
       "editor/context": [
         {
           "command": "vscode-sops.encryptInPlace",
-          "when": "resourceScheme == file",
+          "when": "config.vscode-sops.enableContextMenu == true && resourceScheme == file",
           "group": "9_sops@1"
         },
         {
           "command": "vscode-sops.decryptInPlace",
-          "when": "resourceScheme == file",
+          "when": "config.vscode-sops.enableContextMenu == true && resourceScheme == file",
           "group": "9_sops@2"
         }
       ],
       "explorer/context": [
         {
           "command": "vscode-sops.encryptInPlace",
+          "when": "config.vscode-sops.enableContextMenu == true",
           "group": "9_sops@1"
         },
         {
           "command": "vscode-sops.decryptInPlace",
+          "when": "config.vscode-sops.enableContextMenu == true",
           "group": "9_sops@2"
         }
       ]
@@ -97,6 +99,11 @@
           },
           "description": "Extra environment variables for sops invocations, e.g. {\"SOPS_AGE_KEY_FILE\": \"${workspaceFolder}/keys.txt\"}. Supports ${workspaceFolder}, a leading ~, and bare relative paths for *…_FILE / …_PATH variables* (resolved against the file's workspace root). Useful because VS Code started from the Dock does not inherit shell profile exports.",
           "scope": "resource"
+        },
+        "vscode-sops.enableContextMenu": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show \"SOPS: Encrypt File\" / \"SOPS: Decrypt File\" in the editor and explorer context menus. Disable to call them from the Command Palette only."
         },
         "vscode-sops.enableAutoDecryptOnOpen": {
           "type": "boolean",

@@ -68,6 +68,7 @@ Or in VS Code: `Extensions` → `⋯` → **Install from VSIX...**
 | `vscode-sops.executablePath` | `sops` | Path to the sops binary |
 | `vscode-sops.additionalArgs` | `[]` | Extra arguments for every sops invocation, e.g. `["--config", "/path/.sops.yaml"]` |
 | `vscode-sops.env` | `{}` | Environment variables for sops invocations. Supports `${workspaceFolder}`, a leading `~`, and bare relative paths for `…_FILE` / `…_PATH` variables (resolved against the file's workspace root) |
+| `vscode-sops.enableContextMenu` | `true` | Show `SOPS: Encrypt File` / `SOPS: Decrypt File` in the editor and explorer context menus. Turn off to call them from the Command Palette only |
 | `vscode-sops.enableAutoDecryptOnOpen` | `true` | Automatically open encrypted files in a decrypted editor |
 | `vscode-sops.showStatusBarItem` | `true` | Show the status bar indicator |
 
